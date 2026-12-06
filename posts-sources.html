@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数据源是怎么选的 · Radar</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header>
+  <a class="brand" href="index.html">Radar<span class="dot">·</span><span class="tagline">每天扫一遍 AI、网络安全、数据泄露和能领的羊毛</span></a>
+  <nav>
+    <a href="radar.html" class="">今日 Radar</a>
+    <a href="index.html#posts" class="on">文章</a>
+  </nav>
+</header>
+<main><h1>数据源是怎么选的</h1>
+<p>每天早上的 Radar 会拉 40 多个源，覆盖四类。挑源的标准只有两条：</p>
+<p><strong>机器能读</strong>（RSS / JSON API），以及<strong>更新够勤</strong>。</p>
+<h2>AI</h2>
+<table><thead><tr><th>源</th><th>说明</th></tr></thead><tbody>
+<tr><td>arXiv cs.AI / cs.CR</td><td>论文，每天新提交</td></tr>
+<tr><td>OpenAI、Google AI、DeepMind、Hugging Face</td><td>厂商一手消息</td></tr>
+<tr><td>量子位、少数派、开源中国、InfoQ 中文、The Verge AI</td><td>中文与英文资讯</td></tr>
+<tr><td>Hacker News、Show HN、Lobsters、Product Hunt</td><td>社区里当天冒出来的东西</td></tr>
+<tr><td>GitHub 热门仓库（topic: llm / agents / mcp）</td><td>按 star 与最近更新排序</td></tr>
+</tbody></table>
+<h2>网安</h2>
+<table><thead><tr><th>源</th><th>说明</th></tr></thead><tbody>
+<tr><td>NVD、CISA KEV、GitHub Advisory、Exploit-DB</td><td>漏洞与在野利用</td></tr>
+<tr><td>CISA Advisories、Project Zero、SANS ISC</td><td>官方与深度研究</td></tr>
+<tr><td>The Hacker News、BleepingComputer、Krebs、SecurityWeek、Risky Business</td><td>行业报道</td></tr>
+<tr><td>FreeBuf、安全客、先知社区、Seebug Paper、嘶吼</td><td>中文实战与分析</td></tr>
+</tbody></table>
+<h2>数据泄露与合规</h2>
+<table><thead><tr><th>源</th><th>说明</th></tr></thead><tbody>
+<tr><td>DataBreaches.net、Dark Web Informer、cn-sec</td><td>泄露事件与暗网情报</td></tr>
+<tr><td>Have I Been Pwned</td><td>已验证的公开泄露库</td></tr>
+<tr><td>NIST、The Record</td><td>合规与政策</td></tr>
+</tbody></table>
+<h2>AI 羊毛</h2>
+<table><thead><tr><th>源</th><th>说明</th></tr></thead><tbody>
+<tr><td>X @fanfankp</td><td>每天早上的「今日羊毛汇总」，逐条带链接</td></tr>
+<tr><td>X @DarkWebInformer</td><td>泄露与暗网动态</td></tr>
+</tbody></table>
+<h2>抓不到的部分</h2>
+<p>Reddit 的官方 RSS 与 JSON 在本机 IP 上返回 403；X 只能靠已登录的浏览器抓，</p>
+<p>RSSHub 公共实例和 Nitter 都不可用。国内暗网频道基本不公开，暂时无法直接入库。</p>
+<p>如果你有常用的源头（公众号、Telegram 频道、微博），可以把名字告诉我，</p>
+<p>公开的那些能接就接。</p></main>
+<footer>每天自动生成 · 45 个数据源 · 由 DSH 维护</footer>
+</body></html>

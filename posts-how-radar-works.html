@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一条日报是怎么生成的 · Radar</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header>
+  <a class="brand" href="index.html">Radar<span class="dot">·</span><span class="tagline">每天扫一遍 AI、网络安全、数据泄露和能领的羊毛</span></a>
+  <nav>
+    <a href="radar.html" class="">今日 Radar</a>
+    <a href="index.html#posts" class="on">文章</a>
+  </nav>
+</header>
+<main><h1>一条日报是怎么生成的</h1>
+<p>整条流水线没有用到任何「新闻聚合服务」，全部自己写：</p>
+<p>```</p>
+<p>拉源 → 去重 → 打分 → 挑条目 → 模型写评价 → 渲染成静态页 → 推到 GitHub Pages</p>
+<p>```</p>
+<h2>去重与打分</h2>
+<p>标题归一化后取前 60 个字符作为指纹，重复的直接丢掉。</p>
+<p>剩下每条按两类信号打分：</p>
+<ol>
+<li><strong>关键词权重</strong>：RCE、0day、在野利用、数据泄露、供应链、合规这些词的权重最高，</li>
+</ol>
+<p>   普通产品发布最低。分数只用来排序，不代表事实性。</p>
+<ol>
+<li><strong>新鲜度</strong>：48 小时内线性衰减。超过 7 天的条目一律不进正文；</li>
+</ol>
+<p>   但「泄露情报」和「羊毛」放宽到 30 天，这两类信息过期得慢。</p>
+<h2>评价是怎么来的</h2>
+<p>把当天选中的二三十条一次性发给模型，要求每条写 30–60 字，只说三件事：</p>
+<p>影响面多大、对做技术或安全的人有没有实操价值、值不值得跟进。</p>
+<p>让它<strong>不要复述标题</strong>，也不要写「信息差」这种词。</p>
+<p>结果里最有用的是那种「星数异常但没价值」或者「中转站有合规风险」的判断——</p>
+<p>这类评价比正文更省时间。</p>
+<h2>发布</h2>
+<p>渲染成三个页面：博客首页、今日 Radar、历史存档。样式手写，不依赖框架。</p>
+<p>推送到 GitHub 后由 Pages 直接托管。</p>
+<h2>成本</h2>
+<p>一次生成大约 3–4k tokens，几分钱。</p></main>
+<footer>每天自动生成 · 45 个数据源 · 由 DSH 维护</footer>
+</body></html>
